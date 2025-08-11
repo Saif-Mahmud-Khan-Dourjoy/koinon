@@ -1,0 +1,18 @@
+# Gitlab ignoriert folgende Dateien bzw Ordner
+
+src/includes/lib/*
+src/templates/menu.php
+src/templates/nav_left.php
+export/*
+vendor/
+.idea/
+.env
+#/src/index_includes.php
+/.php-cs-fixer.cache
+/uploads
+/thesis
+/projectstudies
+node_modules
+.npm
+mails
+assets/js/*

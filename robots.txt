@@ -1,0 +1,9 @@
+# robots.txt @ ED PORTAL
+
+User-agent: *
+Disallow: /administrator/
+# Disallow: /includes/
+Disallow: /templates/
+Disallow: /js/
+Disallow: /img/
+Disallow: /css/

@@ -1,0 +1,27 @@
+dn: ou=iauth,dc=tum,dc=de
+objectClass: organizationalUnit
+ou: iauth
+
+dn: ou=bindDNs,ou=iauth,dc=tum,dc=de
+objectClass: organizationalUnit
+ou: bindDNs
+
+dn: ou=prod,ou=iauth,dc=tum,dc=de
+objectClass: organizationalUnit
+ou: prod
+
+dn: ou=data,ou=prod,ou=iauth,dc=tum,dc=de
+objectClass: organizationalUnit
+ou: data
+
+dn: ou=users,ou=data,ou=prod,ou=iauth,dc=tum,dc=de
+objectClass: organizationalUnit
+ou: users
+
+dn: cn=portal,ou=bindDNs,ou=iauth,dc=tum,dc=de
+cn: Portal
+sn: Portal
+objectClass: inetOrgPerson
+objectClass: shadowAccount
+userPassword: pa55word
+uid: portal

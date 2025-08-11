@@ -1,0 +1,7 @@
+vendor/
+.git/
+.idea/
+.docker/
+docker-compose.yml
+composer.lock
+cron

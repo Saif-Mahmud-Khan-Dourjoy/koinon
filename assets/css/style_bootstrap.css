@@ -1,0 +1,865 @@
+html {
+	height: 100.1%;
+	font-size: 13px;
+	background-color: #E8E8E8;
+}
+
+body{
+	font-family: Arial, sans-serif !important;
+}
+
+.header {
+	height: 130px;
+	padding: 0;
+	width: 100%;
+	background: #072140;
+}
+
+.service-bar {
+	background-color: #0a2d57;
+	font-size: 13px;
+	padding: 10px 10px;
+	margin: 0;
+	min-height: 42px;
+	color: #fff;
+}
+
+.service-bar a {
+	text-decoration: none;
+	font-weight: normal;
+	color: #fff !important;
+}
+
+.btn, .form-control, .form-select, .alert {
+	border-radius: 0 !important;
+}
+
+.alert {
+	margin-top: 15px;
+}
+
+
+@media (max-width: 991.98px) {
+	.navigation-section {
+		position: absolute;
+		width : 100%!important;
+		padding : 0!important;
+		top: 48px;
+		right: 0;
+		left: 0;
+		z-index: 100;
+	}
+}
+
+.navbar-toggler-icon {
+	display: inline-block;
+	width: 1.5em;
+	height: 1.5em;
+	vertical-align: middle;
+	background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e")!important;
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 100%;
+}
+
+.service-bar button:focus {
+	outline: 3px solid #114584;
+}
+
+.navbar-toggler {
+	padding: .15rem .5rem;
+	font-size: 1.15rem;
+	line-height: 1;
+	color: #FFFFFF;
+	background-color: transparent;
+	border: .1rem solid rgb(0 0 0 /10%);
+	border-radius: .375rem;
+	transition: box-shadow .15s ease-in-out;
+}
+
+.header .row {
+	width: 100%;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+@media (min-width:668px) {
+	.header .row {
+		width: 80%;
+	}
+}
+
+@media (min-width:992px) {
+	.header .row {
+		margin-left: auto;
+		margin-right: auto;
+	}
+	.bottom .row {
+		width: 970px;
+		margin-left: auto;
+		margin-right: auto;
+	}
+	/*below use to remove down arrow after the dropdown*/
+	.caret-off::before {
+		display: none;
+	}
+	.caret-off::after {
+		display: none;
+	}
+}
+@media (min-width:1400px) {
+	.header .row {
+		width: 1270px;
+		margin-left: auto;
+		margin-right: auto;
+	}
+	.bottom .row {
+		width: 1270px;
+		margin-left: auto;
+		margin-right: auto;
+	}
+}
+
+
+.header .alert {
+	margin-bottom: 0;
+	border: 1px solid transparent;
+}
+
+.container>.navbar-header, .container-fluid>.navbar-header, .container>.navbar-collapse, .container-fluid>.navbar-collapse {
+	margin-left: 15px;
+}
+
+ul.nav.navbar-nav {
+	margin-top: 0;
+}
+.content {
+	min-height: 630px;
+}
+.content h1 {
+	margin-top: 0;
+}
+.bottom {
+	background-color: #E8E8E8;
+	height: 30px;
+	margin-bottom: 0;
+	margin-left: auto;
+	margin-right: auto;
+	padding-top: 5px;
+	width: 100%;
+}
+.bottom p {
+	font-weight: bold;
+	color: #333;
+	font-size: 11px;
+}
+.bottom a {
+	font-weight: bold;
+	color: #333;
+	font-size: 11px;
+}
+#logo-bar {
+	margin: 38px 0 28px 0;
+}
+#logo-bar__inner {
+	overflow: hidden;
+	position: relative;
+}
+.header_text	{
+	font-size: 13px;
+	line-height: 14px;
+	color: #fff;
+}
+.logo_tum	{
+	height: 38px;
+	background: url(../img/tum-logo.svg) no-repeat right;
+}
+
+/* MENU */
+.navbar-toggler-icon {
+	color: #fff;
+}
+.navbar	{
+	margin-top: 0;
+	margin-left:-1px;
+	background-color: #072140;
+}
+.navbar-title {
+	margin:0 0 0 -1px;
+	border-bottom:1px solid #fff;
+	padding:5px 5px 3px 6px;
+	background:none;
+	font-size:14px;
+	font-weight:700;
+	text-transform:uppercase;
+}
+
+.navbar-title a {
+	font-size:14px;
+	font-weight:700;
+	text-transform:uppercase;
+}
+
+
+.navbar a {
+	display:block;
+	font-size:90%;
+	color:#fff !important;
+	padding: 10px 0 10px 10px;
+	text-decoration:none;
+	font-weight: normal;
+}
+
+.navbar ul {
+	padding:0;
+	margin: 0;
+	width: 100%;
+}
+
+.navbar li.active {
+	border-left: 3px solid #fff;
+}
+.navbar li.active a {
+	font-weight:700;
+	padding-left: 7px;
+}
+
+/* second level */
+#mainNav>ul>li>ul {
+	background-color: #0a2d57;
+}
+/* third level */
+#mainNav>ul>li>ul>li>ul {
+	background-color: #0e396e;
+}
+/* fourth level */
+#mainNav>ul>li>ul>li>ul>li>ul {
+	background-color: #114584;
+}
+
+.navbar>li>ul>li a {
+	font-size:90%;
+	font-weight:400;
+}
+
+
+.navbar li.navsub_active {
+	background:url(../img/nav-minus.png) 98% 15px no-repeat transparent;
+}
+
+.navbar li.navsub {
+	background:url(../img/nav-plus.png) 98% 15px no-repeat transparent;
+}
+
+.navbar ul.sub:hover {
+}
+
+.breadcrumb {
+	padding:5px 0;
+	font-size:70%;
+	border-bottom-right-radius: 0;
+	border-bottom-left-radius: 0;
+	margin-bottom: 18px;
+}
+
+.breadcrumb a {
+	color:#737373;
+	text-decoration:none;
+	font-weight: normal;
+}
+
+.ui-datepicker {
+	z-index: 3 !important;
+}
+
+.dropdown-menu>.active>a, .dropdown-menu>.active>a:hover, .dropdown-menu>.active>a:focus {
+	color: #000000;
+	text-decoration: none;
+	font-weight: bold;
+	outline: 0;
+	background-color: #DBE2E9;
+}
+
+.container_right {
+	margin-top: 0;
+}
+
+.box_right {
+	background-color: #f0f5fa;
+	font-size: 14px;
+	margin-bottom: 3px;
+	margin-top: 20px;
+	padding: 15px;
+}
+
+.box_right h4 {
+	color: #072140;
+	left: -15px;
+	padding: 3px 0 3px 11px;
+	position: relative;
+}
+
+.box_right h4.orange {
+	color: #e37222;
+	border-left: 3px solid #e37222;
+	left: -15px;
+	padding: 3px 0 3px 11px;
+	position: relative;
+}
+
+.panel-heading {
+	cursor: pointer;
+}
+
+option {
+	height: 30px;
+	padding: 8px;
+}
+
+table.responsive-table {
+	display: table;
+	/* required for table-layout to be used (not normally necessary; included for completeness) */
+	table-layout: fixed;
+	/* this keeps your columns with fixed with exactly the right width */
+	width: 100%;
+	/* table must have width set for fixed layout to work as expected */
+	height: 100%;
+}
+
+/* Align the buttons container to center */
+.btn-group {
+	display: flex;
+	justify-content: center; /* This will center the buttons */
+	align-items: center;
+	gap: 10px; /* This creates space between the buttons */
+	width: 100%; /* Full width of the table cell */
+}
+/* Override styles with more specificity */
+.table .btn-group p {
+	margin: 0 !important; /* Force override */
+}
+
+/* Make sure the .table-btn class is specific enough to override defaults */
+.table .btn-group .btn.table-btn {
+	margin: 5px; /* Adjust space between buttons */
+	padding: 5px 10px;
+	display: inline-block; /* Ensures buttons can stack with vertical spacing */
+}
+
+.sortable {
+	cursor: pointer; /* Indicates the header is clickable */
+	position: relative; /* Needed to position the triangle */
+}
+
+.sortable::after {
+	content: '';
+	position: absolute;
+	right: 5px; /* Position the triangle to the right */
+	top: 50%;
+	margin-top: -2.5px; /* Center the triangle vertically */
+	border-left: 5px solid transparent;
+	border-right: 5px solid transparent;
+	border-top: 5px solid black; /* Triangle pointing down */
+}
+
+.sortable.sorted-desc::after {
+	border-top: none;
+	border-bottom: 5px solid black; /* Triangle pointing up */
+}
+
+
+/* Working hours */
+.workingHourContainer {
+	display: flex;
+}
+
+.workingHourContainer > div {
+	width: 40%;
+	margin: 0 5%;
+}
+
+@media (max-width: 800px) {
+	.workingHourContainer {
+		flex-direction: column;
+	}
+
+	.workingHourContainer > div {
+		width: 80%;!important;
+		margin: 0 10%;!important;
+	}
+}
+
+.ptLabel > .form-group > label{
+	padding-top: 0;
+}
+
+.custom {
+	display: flex;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	width: 100%;
+}
+
+.min-vh-55 {
+	min-height: 55vh;
+}
+
+.day-box {
+	background-color: #fff;
+	border: 1px solid #ddd;
+	padding: 15px;
+	width: calc(14.28% - 0px); /* Adjust width to fit 7 items in a row */
+	/*margin-bottom: 20px;*/
+	text-align: center;
+	transition: transform 0.3s ease;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.day-header {
+	background-color: #fff;
+	border: 1px solid #ddd;
+}
+
+.month-grid .day-box {
+	width: 100%; /* Adjust width to fit 7 items in a row */
+}
+
+.month-grid .day-box > form > .containerBtn > p:first-child {
+	font-weight: bold;
+	font-size : 15px;
+	color : #000000;
+}
+
+.month-grid .today-elevate > form > .containerBtn > p:first-child {
+	color : #3070b3;
+}
+
+.today-elevate {
+	border-top: 4px solid #3070b3!important;
+	/*transform: translateY(-5px);*/
+	/*scale: 1.1;*/
+	/*box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);*/
+	/*background-color: #144683!important;*/
+}
+
+.day-box.today-elevate > form > .containerBtn {
+	/*background-color: #144683!important;*/
+}
+
+.day-box > form > .containerBtn {
+	border: none;
+	width: 100%;
+	height: 100%;
+	background: white;
+	/*background-color: #0a2d57;*/
+}
+
+.day-box:hover {
+	transform: translateY(-8px);
+	box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+}
+
+.day-name {
+	font-weight: bold;
+	font-size: 1.2em;
+	color: #333;
+	text-transform: uppercase;
+}
+
+.day-date {
+	margin-top: 5px;
+	font-size: 0.9em;
+	color: #666;
+}
+
+.rounded-rectangle-bar {
+	font-size: 0.9em;
+	border-radius: 5px;
+	padding : 0 10px;
+}
+
+.existing-hours {
+	color: #055160;
+	border: 1px solid #9eeaf9;
+	background-color: #cff4fc;
+}
+
+.applied-leave {
+	color: #664d03;
+	border: 1px solid #ffecb5;
+	background-color: #fff3cd;
+}
+
+.approved-leave {
+	color: #0f5132;
+	border: 1px solid #badbcc;
+	background-color: #d1e7dd;
+}
+
+.rejected-leave {
+	color: #842029;
+	background-color: #f8d7da;
+	border-color: #f5c2c7;
+}
+
+.no-data {
+	color: #41464b;
+	background-color: #e2e3e5;
+	border-color: #d3d6d8;
+}
+
+.holiday-color {
+	color: #FFFFFF;
+	font-size: 0.9em;
+	border: 1px solid #b9002a;
+	background-color: #d74444;
+	border-radius: 5px;
+	padding : 0 10px;
+}
+
+.add-hours-button {
+	margin-top: 10px;
+	text-decoration: none;
+	padding: 5px 10px;
+	border: 1px solid #ccc;
+	color: transparent; /* Transparent color instead of display none */
+	transition: background-color 0.3s ease;
+	font-size: 0.9em;
+	visibility: hidden; /* Hide initially */
+}
+
+.day-box:hover .add-hours-button {
+	visibility: visible; /* Show on hover */
+	background-color: #337ab7;
+	color: white;
+}
+
+.day-info-card {
+	border: 1px solid #ddd;
+	border-radius: 5px;
+	margin: 20px 0;
+}
+
+.thCustom {
+	text-align: center;
+	font-size: 1.5rem;
+	margin-bottom: 15px;
+	width: 50%;
+	height: 4rem;
+}
+
+.b-bt {
+	border-bottom: solid 1px #ddd;
+}
+
+.b-bt:last-child {
+	border-bottom: solid 0 grey;
+}
+
+.hours-container {
+	position: relative;
+	margin-bottom: 3%;
+	margin-right: 5%;
+}
+
+.popupContainer {
+	display: block;
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-color: rgba(0, 0, 0, 0.7); /* Semi-transparent black background */
+	z-index: 9999; /* Ensure the popup stays on top */
+	overflow: auto; /* Enable scrolling if needed */
+}
+
+.closeButton {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	padding: 8px 12px;
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+	z-index: 10000;
+}
+.deleteButton {
+	margin: auto;
+	margin-bottom: 20px;
+}
+#confirmationPopup {
+	display: none;
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	background-color: rgba(0, 0, 0, 0.5);
+	width: 100%;
+	height: 100%;
+	padding: 20px;
+	text-align: center;
+	z-index: 99999;
+}
+
+.deletePopupWidth {
+	width: 20%;
+	background-color: #fff;
+	padding: 20px;
+	border-radius: 5px;
+	margin: 20% auto;
+}
+/* Style for the popup content */
+.popupContent {
+	background-color: #fff; /* White background for the popup */
+	margin: 10% auto;
+	padding: 20px;
+	width: 60%;
+	box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2); /* Shadow effect for the popup */
+	position: relative;
+}
+
+.contract > form {
+	display : flex;
+	flex-direction: row!important;
+	margin-bottom: 30px;
+}
+
+.contract > form select {
+	width : fit-content;
+}
+
+.contract div.mb-3 {
+	width : auto !important;
+}
+
+.contract button {
+	margin-left : 20px;
+}
+
+.month-grid {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+}
+
+.day-header {
+	text-align: center;
+	font-weight: bold;
+	padding: 5px;
+}
+
+.day-box {
+	border: 1px solid #ddd;
+	/*padding: 5px;*/
+	min-height: 100px;
+	/*background-color: #0a2d57;*/
+}
+
+.day-box.empty {
+	background-color: #f5f5f5;
+}
+
+.counter-box {
+	display: block;
+	background: #f6f6f6;
+	padding: 40px 20px 37px;
+	text-align: center
+}
+
+.counter-box p {
+	margin: 5px 0 0;
+	padding: 0;
+	color: #909090;
+	font-size: 18px;
+	font-weight: 500
+}
+
+.counter-box span {
+	font-size: 60px;
+	margin: 0 0 15px;
+	color: #d2d2d2
+}
+
+.counter-box span.counter {
+	display: block;
+	font-size: 32px !important;
+	margin: 0 0 10px;
+	font-weight: 700;
+	color: #666;
+	line-height: 28px
+}
+
+.counter-box.warning {
+	background-color: #fcf8e3;  /* Light yellow background for warning */
+	border-color: #faebcc;      /* Slightly darker border */
+}
+
+.counter-box.warning p,
+.counter-box.warning span,
+.counter-box.warning .counter {
+	color: #8a6d3b;  /* Darker brown text */
+}
+
+.counter-box.success {
+	background-color: #dff0d8;  /* Light green background for success */
+	border-color: #d6e9c6;      /* Slightly darker border */
+}
+
+.counter-box.success p,
+.counter-box.success span,
+.counter-box.success .counter {
+	color: #3c763d;  /* Darker green text */
+}
+
+.counter-box.info {
+	background-color: #d9edf7;  /* Light blue background for info */
+	border-color: #bce8f1;      /* Slightly darker border */
+}
+
+.counter-box.info p,
+.counter-box.info span,
+.counter-box.info .counter {
+	color: #31708f;  /* Darker blue text */
+}
+
+.counter-box.muted {
+	background-color: #f7f7f7;  /* Light grey background for muted */
+	border-color: #ddd;         /* Light grey border */
+}
+
+.counter-box.muted p,
+.counter-box.muted span,
+.counter-box.muted .counter {
+	color: #777;  /* Grey text for muted content */
+}
+
+
+.initial-circle {
+	width: 120px;
+	height: 120px;
+	background-color: rgb(108 117 125);
+	color: white;
+	border-radius: 50%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-size: 3rem;
+	font-weight: bold;
+	margin: auto;
+}
+
+.color-legend {
+	width: 380px;
+}
+.legend-item {
+	display: flex;
+	align-items: center;
+	margin-bottom: 8px;
+}
+.legend-color-box {
+	width: 20px;
+	height: 20px;
+	margin-right: 10px;
+}
+.sticky-div {
+	position: -webkit-sticky;
+	position: sticky;
+	top: 10px; /* Sticks 10px from the top of the viewport */
+	z-index: 1000;
+}
+
+.col-form-label.required:after {
+	content:"*";
+}
+
+ body.modal-open {
+	 overflow: hidden;
+ }
+
+/* Feedback Button */
+#feedback-btn {
+	position: fixed;
+	bottom: 20px;
+	right: 20px;
+	z-index: 1050;
+}
+
+/* Modal Customization */
+.modal-content {
+	border-radius: 15px;
+	box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+	animation: zoomIn 0.3s ease-out;
+	padding: 20px;
+}
+
+@keyframes zoomIn {
+	from {
+		transform: scale(0.9);
+		opacity: 0;
+	}
+	to {
+		transform: scale(1);
+		opacity: 1;
+	}
+}
+
+/* Star Rating */
+.star-rating span {
+	font-size: 36px;
+	cursor: pointer;
+	color: #ccc;
+	margin-right: 5px;
+}
+
+.error_msg{
+
+		color: red;
+		font-size: 12px;
+		display: none;
+
+
+}
+.star-rating .selected {
+	color: gold;
+}
+
+.star-rating.error span {
+	color: red;
+}
+
+.inputRating_hidden {
+
+	height: 0;
+	border: 0;
+	color: white;
+	display: block;
+	margin: -26px auto 30px auto;
+}
+
+.inputRating_hidden:required:invalid:focus
+{
+	outline: none;
+}
+
+.modal-dialog {
+	max-width: 600px;
+}
+/* Dimmer backdrop */
+.modal-backdrop.show {
+	opacity: 0.5;
+}
+
+.form-floating textarea {
+	font-size: 1.1rem;
+}
+
+.modal-title {
+	font-size: 1.75rem;
+}
+
+.modal-body p {
+	font-size: 1.1rem;
+}

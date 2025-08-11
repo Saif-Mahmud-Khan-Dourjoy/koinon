@@ -1,0 +1,3 @@
+chmod +x cron.sh crontab -e
+10 05 * * * /nfs/web_tum/www/X/di67XXX/webserver/htdocs/cron/cron.sh >> /nfs/web_tum/www/X/di67XXX/webserver/cronjobs/crons.log 2>&1
+

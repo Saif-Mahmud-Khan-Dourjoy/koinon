@@ -1,0 +1,44 @@
+{
+  "require": {
+    "php": ">=8.3",
+    "ext-iconv": "*",
+    "ext-mysqli": "*",
+    "ext-gd": "*",
+    "ext-zip": "*",
+    "ext-ldap": "*",
+    "symfony/translation": "*",
+    "vlucas/phpdotenv": "*",
+    "phpoffice/phpspreadsheet": "*",
+    "mpdf/mpdf": "*",
+    "ezyang/htmlpurifier": "*",
+    "phpmailer/phpmailer": "*",
+    "tinymce/tinymce": "*",
+    "ext-simplexml": "*",
+    "ext-libxml": "*",
+    "ext-curl": "*",
+    "ext-openssl": "*",
+    "robmorgan/phinx": "^0.16.1",
+    "ext-fileinfo": "*",
+    "sentry/sentry": "^4.14"
+  },
+  "require-dev": {
+    "phpstan/phpstan": "^2.0",
+    "friendsofphp/php-cs-fixer": "^3.51",
+    "rector/rector": "^2.0",
+    "phpunit/phpunit": "^12.0"
+  },
+  "scripts": {
+    "phpstan-analyse": "vendor/bin/phpstan --memory-limit=-1 --level=8 analyse src",
+    "php-cs-fixer-check": "vendor/bin/php-cs-fixer check src",
+    "php-cs-fixer-fix": "vendor/bin/php-cs-fixer fix src",
+    "rector-fix": "vendor/bin/rector",
+    "rector-lint": "vendor/bin/rector --dry-run",
+    "docker-phpstan-analyse": "docker run -v $PWD:/app --rm ghcr.io/phpstan/phpstan:latest-php8.3 analyse src",
+    "docker-php-cs-fixer-check": "docker run -v .:/code ghcr.io/php-cs-fixer/php-cs-fixer:3-php8.3 check src",
+    "docker-php-cs-fixer-fix": "docker run -v .:/code ghcr.io/php-cs-fixer/php-cs-fixer:3-php8.3 fix src",
+    "lint": "composer run-script phpstan-analyse && composer run-script php-cs-fixer-check",
+    "lint:fix": "composer run-script php-cs-fixer-fix && composer run-script rector-fix",
+    "docker:lint": "composer run-script docker-phpstan-analyse && composer run-script docker-php-cs-fixer-check",
+    "docker:lint:fix": "composer run-script docker-php-cs-fixer-fix"
+  }
+}

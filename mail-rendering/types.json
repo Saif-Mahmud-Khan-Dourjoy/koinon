@@ -1,0 +1,47 @@
+{
+  "Projectstudies": {
+    "preview-file": "projectstudy-email-preview.php",
+    "types": {
+      "ProjectstudyPrueferEmail": {
+        "receivers": "Examiners"
+      },
+      "ProjectstudySingleStudentEmail": {
+        "receivers": "Student"
+      },
+      "ProjectstudyBetreuerPrueferEmail": {
+        "receivers": "Supervisors, Examiners"
+      },
+      "ProjectstudySchoolOfficeEmail": {
+        "receivers": "School Office"
+      }
+    }
+  },
+  "lehrdeputat": {
+    "preview-file": "lehrdeputat-email-preview.php",
+    "types": {
+      "LehrdeputatDeanEmail": {
+        "receivers": "Dean"
+      },
+      "LehrdeputatTeachinObligorsWithNegativeEmail": {
+        "receivers": "Teaching Obligor"
+      },
+      "LehrdeputatTechingObligorsEmail": {
+        "receivers": "Teaching Obligor"
+      }
+    }
+  },
+  "Studymodul": {
+    "preview-file": "studymodul-email-preview.php",
+    "types": {
+      "StudymodulSingleUserEmail": {
+        "receivers": "Applicant"
+      },
+      "StudymodulSchoolOfficeEmail": {
+        "receivers": "School Office"
+      },
+      "StudymodulChairLeitungEmail": {
+        "receivers": "Chair Leitung"
+      }
+    }
+  }
+}

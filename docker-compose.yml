@@ -1,0 +1,123 @@
+version: '3'
+
+services:
+  portal:
+    hostname: portal
+    build:
+      context: .
+      dockerfile: .docker/Dockerfile
+      args:
+        USER_ID: ${UID}
+        GROUP_ID: ${GID}
+    ports:
+      - "8000:80"
+    volumes:
+      - ./src:/var/www/html/src:ro
+      - ./assets:/var/www/html/assets:ro
+      - ./public:/var/www/html/public:ro
+      - ./translations:/var/www/html/translations:ro
+      - ./.htaccess:/var/www/html/.htaccess:ro
+      - ./cron:/var/www/html/cron:ro
+      - ./uploads:/var/www/uploads:rw
+      - ./thesis:/var/www/thesis:rw
+      - ./projectstudies:/var/www/projectstudies:rw
+      - ./lehrauftrag:/var/www/lehrauftrag:rw
+      - ./studienpreise:/var/www/studienpreise:rw
+      - ./praktikum:/var/www/praktikum:rw
+    user: "www-data:www-data"
+    environment:
+      SQL_HOST: db
+      SQL_DB: di75zitdb1
+      SQL_USER: myuser
+      SQL_PWD: mypassword
+      LDAPDS: ldap://ldap
+      LDAPRDN: cn=portal,ou=bindDNs,ou=iauth,dc=tum,dc=de
+      LDAPPASS: pa55word
+      LDAPMWNDS: ldap://ldap
+      LDAPMWNRDN: cn=XXX,OU=Users,OU=TU,OU=IAM,DC=ads,DC=mwn,DC=de
+      LDAPMWNPASS: pa55word
+      LDAP_CLIENT_ID: 'TUZEITM-KOINON'
+      LDAP_CLIENT_SECRET: ""
+      URL: "http://localhost:8000/" #has to end with /
+      BASEFOLDER: "/var/www/html/"
+      MAIL_ADDRESS: mail@domain.tld
+      MAIL_HOST: mailserver
+      MAIL_USER: myuser #the mock mail server does not require a username or a password,
+      MAIL_PWD: mypassword #so you can put anything here
+      DOCKER: 'true'
+      DEBUG: 'true'
+      TUMONLINE_WEBSERVICE_TOKEN: "jINsoPiktzHMWbWsulILLkepqFewirre"
+      TUMONLINE_COURSE_ID: "51267"
+      SCHOOL_NAME: 'TUM School of Sample Sciences'
+      SCHOOL_ACRONYM: 'SAM'
+      D3_API_KEY: ""
+      D3_REPOSITORY_ID: ""
+      D3_BASE_URL: ""
+      TUM_API_URL: "https://review.campus.tum.de/RSYSTEM/co/"
+      TUM_API_CLIENT_ID: "TUZEITM-Koinon"
+      TUM_API_CLIENT_SECRET: "3k4Uc74FtBTNRNwrs41rvyb0XJHmgtDj"
+      TUM_API_TOKEN_URL: "https://review.campus.tum.de/RSYSTEM/co/public/sec/auth/realms/CAMPUSonline_SP/protocol/openid-connect/token"
+      ENCRYPTION_KEY: "afc8a0abbe42eb586fe857d39954f95bb508d4126d85b2ad0e18f403a683c506"
+
+  db:
+    image: mysql:8.0-debian
+    hostname: db
+    environment:
+      MYSQL_DATABASE: di75zitdb1
+      MYSQL_USER: myuser
+      MYSQL_PASSWORD: mypassword
+      MYSQL_ROOT_PASSWORD: admin
+    command:
+      --sql_mode=NO_ENGINE_SUBSTITUTION
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: mysqladmin ping -h 127.0.0.1 -u $$MYSQL_USER --password=$$MYSQL_PASSWORD
+      interval: 5s
+      timeout: 5s
+      retries: 55
+
+  ldap:
+    hostname: ldap
+    build:
+      context: .docker/ldap
+    environment:
+      LDAP_DOMAIN: tum.de
+      LDAP_BASE_DN: dc=tum,dc=de
+      LDAP_ADMIN_USERNAME: root
+      LDAP_ADMIN_PASSWORD: admin
+#    command: [--copy-service, --loglevel, debug] #uncomment this to debug the LDAP schema
+    ports:
+    - 389:389
+    - 636:636
+
+  mailserver:
+    hostname: mailserver
+    image: kernle32dll/mailhog:v1.1.0
+    command: ["-smtp-bind-addr", "0.0.0.0:587"]
+    ports:
+      - "8025:8025"
+      - "587:587"
+
+  phpmyadmin:
+    image: phpmyadmin:5.2.2
+    ports:
+      - "8036:80"
+
+  phinx:
+    build:
+      context: .
+      dockerfile: db/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./db:/app/db:ro
+    environment:
+      SQL_HOST: db
+      SQL_DB: di75zitdb1
+      SQL_USER: myuser
+      SQL_PWD: mypassword
+networks:
+  default:
+    driver: bridge
