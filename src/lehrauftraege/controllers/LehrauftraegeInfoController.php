@@ -7,6 +7,7 @@ use koinon\lehrauftraege\views\LehrauftraegeInfoView;
 class LehrauftraegeInfoController
 {
     public function __construct(
+        /** @var array{get?: array<string, mixed>} $request */
         private array $request,
         protected LehrauftraegeInfoView $view
     ) {

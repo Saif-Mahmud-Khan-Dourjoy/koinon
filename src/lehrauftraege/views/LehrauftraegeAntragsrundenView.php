@@ -70,7 +70,7 @@ readonly class LehrauftraegeAntragsrundenView
      * }> $prop_rounds_data
      * @param array<int|string, int> $count
      */
-    public function main(array $prop_rounds_data, array $count, array $schools, int $user_type, string $school_name, bool $show_filter): void
+    public function main(array $prop_rounds_data, array $count, array $schools, int|float $user_type, string $school_name, bool $show_filter): void
     {
         require_once(__DIR__ . '/../../templates/top.php');
         echo content(46);

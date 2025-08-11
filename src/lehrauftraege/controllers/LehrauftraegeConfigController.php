@@ -29,9 +29,9 @@ readonly class LehrauftraegeConfigController
 
     /**
      * @param array{
-          *     sess?: array{view_school?: int},
-          *     post?: array<string, string>
-          * } $request
+     *     sess?: array{view_school?: int},
+     *     post?: array<string, string>
+     * } $request
      */
     public function main(array $request): void
     {
@@ -52,24 +52,27 @@ readonly class LehrauftraegeConfigController
             'kompensationszahlungen',
             'kostenstelle_school',
             'founds_school',
-//            'semesterwochen_wise',
-//            'semesterwochen_sose'
+            //            'semesterwochen_wise',
+            //            'semesterwochen_sose'
             'ask_abroad_online'
         ];
 
+        // choose school id (always int)
         if ($this->user_type === 5) {
             $this->model->initiateFilterVariable($this->schools);
-            $selectedSchool = $_SESSION['view_school'] ?? 0;
 
-            // if result 0 or not set, default to the first key in $this->schools
-            if ($selectedSchool !== 0 && array_key_exists($selectedSchool, $this->schools)) {
-                $school_id = $selectedSchool;
+            $selected = $_SESSION['view_school'] ?? null;
+
+            if (is_int($selected) && array_key_exists($selected, $this->schools)) {
+                $school_id = $selected;
             } else {
-                $school_id = array_key_first($this->schools);
+                $firstKey = array_key_first($this->schools);
+                // if there are no schools, fall back to 0 (or handle as error)
+                $school_id = $firstKey === null ? 0 : (is_int($firstKey) ? $firstKey : (int)$firstKey);
             }
         } else {
-            // for non admin , first assigned school
-            $school_id = array_key_first($this->schools);
+            $firstKey  = array_key_first($this->schools);
+            $school_id = $firstKey === null ? 0 : (is_int($firstKey) ? $firstKey : (int)$firstKey);
         }
 
 
@@ -95,32 +98,44 @@ readonly class LehrauftraegeConfigController
             redirect($this->url_lang . $this->file_url);
         }
     }
-    /**
-     * @return array<int|string, string> Array of school ID => school name
-     */
+    /** @return array<int|string, string> */
 
     private function fetchSchools(): array
     {
+        /** @var array<int|string, string> $schools */
         $schools = [];
 
-        // for admin type 5 fetching all allowed schools.
+        // admin type 5
         if ($this->user_type === 5) {
             $result = $this->model->getSchoolHasRight($this->userdata['id']);
-            if ($result) {
+            if ($result instanceof \mysqli_result) {
                 while ($row = $result->fetch_assoc()) {
-                    $schools[$row['id']] = $row['name'];
+                    $this->addSchoolRow($schools, $row);
                 }
             }
             return $schools;
         }
-        // non-admin gets exactly one own school
+
+        // non-admin: exactly one
         $result = $this->model->getSchoolHasRight($this->userdata['id']);
-        if ($result) {
+        if ($result instanceof \mysqli_result) {
             if ($row = $result->fetch_assoc()) {
-                $schools[$row['id']] = $row['name'];
+                $this->addSchoolRow($schools, $row);
             }
         }
         return $schools;
     }
-
+    /** 
+     * @param array<int|string, string> $schools
+     * @param array<string, mixed> $row
+     */
+    private function addSchoolRow(array &$schools, array $row): void
+    {
+        if (!isset($row['id']) || !isset($row['name'])) {
+            return;
+        }
+        $key  = is_numeric($row['id']) ? (int)$row['id'] : (string)$row['id'];
+        $name = (string)$row['name'];
+        $schools[$key] = $name;
+    }
 }

@@ -56,7 +56,7 @@ class LehrauftraegeVerwaltungController
     {
         switch ($action) {
             case 'verwaltung':
-                redirect($this->url_lang.$this->file_url); // redirect to Uebersicht
+                redirect($this->url_lang . $this->file_url); // redirect to Uebersicht
                 break;
             case 'verwaltung_uebersicht':
                 if ($id > 0) {
@@ -110,8 +110,8 @@ class LehrauftraegeVerwaltungController
             $action = "deleted";
             $action_de = "gelöscht";
             $this->model->logAction($la_id, $action, $action_de, $username, $this->ip);
-            $_SESSION['success']	=	vars('account_deleted');
-            redirect($this->url_lang.$this->file_url);
+            $_SESSION['success']    =    vars('account_deleted');
+            redirect($this->url_lang . $this->file_url);
         }
     }
 
@@ -121,8 +121,8 @@ class LehrauftraegeVerwaltungController
         $del_gen = $this->view->renderDeleteExtensionForm($vlg, $this->request['db']['id']);
         if ($del_gen->isFilled()) {
             $this->model->deleteLa($this->request['db']['id'], 'lehrauftrag__verlaengerung');
-            $_SESSION['success']	=	vars('ta_ext_del');
-            redirect($this->url_lang.$this->file_url);
+            $_SESSION['success']    =    vars('ta_ext_del');
+            redirect($this->url_lang . $this->file_url);
         }
     }
     private function handleSwitch(): void
@@ -135,7 +135,7 @@ class LehrauftraegeVerwaltungController
         }
         $this->model->setLaExtension($this->request['db']['id'], $value);
         $_SESSION['success'] = vars('success_deactive');
-        redirect($this->url_lang.$this->file_url);
+        redirect($this->url_lang . $this->file_url);
     }
 
     private function uebersicht(int $id): void
@@ -236,7 +236,7 @@ class LehrauftraegeVerwaltungController
         if (isset($this->request['get']['status_renewal']) && array_key_exists($this->request['get']['status_renewal'], $this->la_status_renewal)) {
             $_SESSION['view_status_renewal'] = $this->request['sess']['view_status_renewal'] = $this->request['db']['status_renewal'];
         }
-        if (isset($this->request['get']['tab']) and in_array($this->request['get']['tab'], ['new','renewal'])) {
+        if (isset($this->request['get']['tab']) and in_array($this->request['get']['tab'], ['new', 'renewal'])) {
             $_SESSION['view_tab'] = $this->request['db']['tab'];
         }
 
@@ -262,7 +262,7 @@ class LehrauftraegeVerwaltungController
         } else {
             $status_renewal = " AND la.status = 0";
         }
-        $newLaViewMethod = match((int)$this->request['sess']['view_status_new']) {
+        $newLaViewMethod = match ((int)$this->request['sess']['view_status_new']) {
             LaStatus::IN_PROGRESS->value,
             LaStatus::FIRST_SUBMISSION->value,
             LaStatus::ACCOUNT_CREATION->value,
@@ -278,7 +278,7 @@ class LehrauftraegeVerwaltungController
 
             default => null
         };
-        $renewalLaViewMethod = match((int)$this->request['sess']['view_status_renewal']) {
+        $renewalLaViewMethod = match ((int)$this->request['sess']['view_status_renewal']) {
             LaStatus::IN_PROGRESS->value,
             LaStatus::FIRST_SUBMISSION->value,
             LaStatus::ACCOUNT_CREATION->value,
@@ -396,7 +396,7 @@ class LehrauftraegeVerwaltungController
             $second_msg .= "\n<br><br>" . content(59);
 
             $secondMail = new MyMailer($second_msg, $second_msg_title, $la_data['dozent_mail']);
-            $secondMail->AddAddress($la_data['username'] . '@mytum.de');//applicant username
+            $secondMail->AddAddress($la_data['username'] . '@mytum.de'); //applicant username
             $secondMail->addCC($deanemail);
             if (!$secondMail->sendMyMail()) {
                 $emails['errors']++;
@@ -426,7 +426,7 @@ class LehrauftraegeVerwaltungController
             : $this->model->$modelMethodGetLa($this->request['db']['id']);
         if (!$la_array) {
             $_SESSION['error'] = vars('not_found');
-            redirect($this->url_lang.$this->file_url);
+            redirect($this->url_lang . $this->file_url);
         }
         $laids = $this->request['db']['la_ids'] ?? '';
         $confirm_form = $this->view->renderConfirmLaForm($this->request['db']['mode'], $this->request['db']['id'], $la_array, $formaction, $laids);
@@ -435,7 +435,7 @@ class LehrauftraegeVerwaltungController
         }
         // Prepare list of LA IDs for batch processing (to be used below)
         $la_ids = [];
-        if ($this->request['get']['id'] == -1) {//action is applied for several LA
+        if ($this->request['get']['id'] == -1) { //action is applied for several LA
             $la_ids = explode(',', (string)$this->request['post']['la_ids']);
         } else {
             $la_ids[] = $this->request['db']['id'];
@@ -562,8 +562,8 @@ class LehrauftraegeVerwaltungController
                 }
             }
             $emails['errors'] > $emails['success'] ?
-                $_SESSION['error'] =  $mode['vars'] .' '. $emails['errors'] .' '.  vars('sent_unsuccessfully_email') .' '.  $emails['success'] .' '.  vars('sent_successfully_email') :
-                $_SESSION['success'] = $mode['vars'] .' '.  $emails['success'] .' '.  vars('sent_successfully_email') .' '.  $emails['errors'] .' '.  vars('sent_unsuccessfully_email');
+                $_SESSION['error'] =  $mode['vars'] . ' ' . $emails['errors'] . ' ' .  vars('sent_unsuccessfully_email') . ' ' .  $emails['success'] . ' ' .  vars('sent_successfully_email') :
+                $_SESSION['success'] = $mode['vars'] . ' ' .  $emails['success'] . ' ' .  vars('sent_successfully_email') . ' ' .  $emails['errors'] . ' ' .  vars('sent_unsuccessfully_email');
             redirect($this->url_lang . $this->file_url);
         }
         $_SESSION['error'] = vars('invalid_mode');
@@ -578,12 +578,12 @@ class LehrauftraegeVerwaltungController
         $new_id = str_pad((string) $la_data['id'], 3, '0', STR_PAD_LEFT);
         $id = $this->config['school'] . '-LA-' . $new_id;
 
-        if (!file_exists(__DIR__ . '/../../content/' .$mode['mail'])) { // todo: remove when files created
-            error_log("LA message file not found: ".$mode['mail']);
+        if (!file_exists(__DIR__ . '/../../content/' . $mode['mail'])) { // todo: remove when files created
+            error_log("LA message file not found: " . $mode['mail']);
             return;
         }
-        $msg = require __DIR__ . '/../../content/' .$mode['mail'];
-        $msg_title = 'Lehrauftrag #' . $la_data['id'] . ' '.$mode['title_sufix'];
+        $msg = require __DIR__ . '/../../content/' . $mode['mail'];
+        $msg_title = 'Lehrauftrag #' . $la_data['id'] . ' ' . $mode['title_sufix'];
         if (!isset($la_data['username'])) {
             error_log("LA user dont have username in DB. Aborting sending message");
             $_SESSION['error'] = vars('no_username_for_email');
@@ -604,10 +604,47 @@ class LehrauftraegeVerwaltungController
     }
     private function edit(int $id, LehrauftraegeService $service): void
     {
-        $fields = ['participants','exam_participants','application_round', 'module_number', 'lv_number', 'fachsemester', 'semester', 'studiengang', 'abschluss', 'lehrveranstaltung', 'lehrveranstaltung_teilnehmer',
-            'lv_type', 'lv_art', 'dauer_h', 'lv_dauer', 'lv_besoldung', 'finanzierung', 'lehrstuhl', 'titel', 'anrede', 'nachname', 'vorname', 'email', 'block', 'credits', 'lehrerfahrung', 'tum_lehrerfahrung',
-            'lehrdeputate_erf', 'weitere_la', 'email_applicant','file_general_justification', 'file_remuneration_justification', 'file_pflichtfach', 'file_cv', 'file_publication_list', 'file_certificate',
-            'file_general_justification', 'file_module_description', 'v_round'];
+        $fields = [
+            'participants',
+            'exam_participants',
+            'application_round',
+            'module_number',
+            'lv_number',
+            'fachsemester',
+            'semester',
+            'studiengang',
+            'abschluss',
+            'lehrveranstaltung',
+            'lehrveranstaltung_teilnehmer',
+            'lv_type',
+            'lv_art',
+            'dauer_h',
+            'lv_dauer',
+            'lv_besoldung',
+            'finanzierung',
+            'lehrstuhl',
+            'titel',
+            'anrede',
+            'nachname',
+            'vorname',
+            'email',
+            'block',
+            'credits',
+            'lehrerfahrung',
+            'tum_lehrerfahrung',
+            'lehrdeputate_erf',
+            'weitere_la',
+            'email_applicant',
+            'file_general_justification',
+            'file_remuneration_justification',
+            'file_pflichtfach',
+            'file_cv',
+            'file_publication_list',
+            'file_certificate',
+            'file_general_justification',
+            'file_module_description',
+            'v_round'
+        ];
 
         foreach ($fields as $tmp_arr) {
             $this->request['post'][$tmp_arr] ??= '';
@@ -626,12 +663,12 @@ class LehrauftraegeVerwaltungController
             $error_messages[] = vars('correct_entries');
             $la_id = $la['id'];
             if (strlen((string) $la['id']) == 1) {
-                $la['id'] = '00'.$la['id'];
+                $la['id'] = '00' . $la['id'];
             }
             if (strlen((string) $la['id']) == 2) {
-                $la['id'] = '0'.$la['id'];
+                $la['id'] = '0' . $la['id'];
             }
-            $id_formatted = $this->config['school'].'-LA-'.$la['id'];
+            $id_formatted = $this->config['school'] . '-LA-' . $la['id'];
             if (isset($la['vid'])) {
                 #$la_vid = $la['vid'];
                 if (strlen((string)$la['vid']) == 1) {
@@ -669,7 +706,7 @@ class LehrauftraegeVerwaltungController
                 $old_data = $this->model->getLA2($la_id);
                 $old_data['edit'] = getEmailByTUMuserId($applicant_data['applicant_username']);
                 if (!str_contains((string) $old_data['edit'], '@') && ($old_data['edit'] != '')) {
-                    $old_data['edit'] = $old_data['edit'].'@mytum.de';
+                    $old_data['edit'] = $old_data['edit'] . '@mytum.de';
                 }
                 if (!$mode_var) {
                     $old_data['teilnehmer'] = $la['teilnehmer'];
@@ -731,8 +768,8 @@ class LehrauftraegeVerwaltungController
                     $old_value = !empty($old_data[$db_field]) ? $old_data[$db_field] : 'empty';
                     $new_value = !empty($this->request['db'][$post_field]) ? $this->request['db'][$post_field] : 'empty';
                     if ($old_value != $new_value) {
-                        $fields_updated[] = vars($post_field, 'en')." | ".vars('old', 'en')." : ".$old_value." | ".vars('new', 'en')." : ".$new_value;
-                        $fields_updated_de[] = vars($post_field, 'de')." | ".vars('old', 'de')." : ".$old_value." | ".vars('new', 'de')." : ".$new_value;
+                        $fields_updated[] = vars($post_field, 'en') . " | " . vars('old', 'en') . " : " . $old_value . " | " . vars('new', 'en') . " : " . $new_value;
+                        $fields_updated_de[] = vars($post_field, 'de') . " | " . vars('old', 'de') . " : " . $old_value . " | " . vars('new', 'de') . " : " . $new_value;
                     }
                 }
 

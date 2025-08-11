@@ -1,0 +1,12 @@
+parameters:
+  level: 8
+  paths:
+    - src/lehrauftraege/controllers/LehrauftraegeVerwaltungController.php
+
+  excludePaths:
+    - %currentWorkingDirectory%/vendor/*
+
+  bootstrapFiles:
+    - vendor/autoload.php
+    - phpstan-bootstrap.php
+

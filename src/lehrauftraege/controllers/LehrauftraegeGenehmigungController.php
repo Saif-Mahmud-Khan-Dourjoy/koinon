@@ -240,9 +240,20 @@ class LehrauftraegeGenehmigungController
     {
         $post = $request['post'];
         $expected_fields = [
-            'gender', 'titel', 'first_name', 'family_name', 'date_of_birth',
-            'private_email', 'tum_email', 'tum_affiliation', 'tum_status', 'tum_experience',
-            'teaching_experience', 'teaching_load', 'additional_sws', 'titel_course'
+            'gender',
+            'titel',
+            'first_name',
+            'family_name',
+            'date_of_birth',
+            'private_email',
+            'tum_email',
+            'tum_affiliation',
+            'tum_status',
+            'tum_experience',
+            'teaching_experience',
+            'teaching_load',
+            'additional_sws',
+            'titel_course'
 
         ];
         foreach ($expected_fields as $field) {
@@ -308,7 +319,7 @@ class LehrauftraegeGenehmigungController
         $userSchool = School::byChairId($this->userdata['org']);
         if (!$userSchool) {
             $_SESSION['error'] = vars('db_error');
-            redirect($this->url_lang. $this->file_url);
+            redirect($this->url_lang . $this->file_url);
         }
         /** @var School $userSchool */
         $confs = $this->model->getConfig($userSchool->id);
@@ -355,7 +366,7 @@ class LehrauftraegeGenehmigungController
                         $new_id = str_pad((string)$id, 3, '0', STR_PAD_LEFT);
                         $_SESSION['new_id'] = $id;
                         $new_id = $this->school_short . '-LA-' . $new_id;
-                        $_SESSION['success'] = vars('antrag_1') . $new_id;//.vars('antrag_2');
+                        $_SESSION['success'] = vars('antrag_1') . $new_id; //.vars('antrag_2');
                     }
                     redirect($this->url_lang . $this->file_url . 'Neu/Finance/' . $id);
                 }
@@ -576,7 +587,7 @@ class LehrauftraegeGenehmigungController
         $userSchool = School::byChairId($this->userdata['org']);
         if (!$userSchool) {
             $_SESSION['error'] = vars('db_error');
-            redirect($this->url_lang. $this->file_url);
+            redirect($this->url_lang . $this->file_url);
         }
         assert($userSchool instanceof School);
         $round_options = $this->model->getRoundOptions($this->time, $userSchool->id);
@@ -629,13 +640,17 @@ class LehrauftraegeGenehmigungController
 
             if (isset($this->request['post']['tum_lehrerfahrung']) and $this->request['post']['tum_lehrerfahrung'] == '1') {
                 //fetch data if email is tum
-                $lecturerdata = get_tum_credentials($this->request['post']['email']);
-                if ($lecturerdata) {
-                    $this->request['db']['titel'] = $lecturerdata['title'];
-                    $this->request['db']['nachname'] = $lecturerdata['lastname'];
-                    $this->request['db']['vorname'] = $lecturerdata['firstname'];
-                    $this->request['db']['lehrerfahrung'] = 1;
-                    $this->request['db']['tum_lehrerfahrung'] = 1;
+                if (function_exists('get_tum_credentials')) {
+                    $lecturerdata = get_tum_credentials($this->request['post']['email']);
+                    if ($lecturerdata) {
+                        $this->request['db']['titel'] = $lecturerdata['title'];
+                        $this->request['db']['nachname'] = $lecturerdata['lastname'];
+                        $this->request['db']['vorname'] = $lecturerdata['firstname'];
+                        $this->request['db']['lehrerfahrung'] = 1;
+                        $this->request['db']['tum_lehrerfahrung'] = 1;
+                    }
+                } else {
+                    $lecturerdata = null; // or handle error
                 }
             }
             $old_data = $this->model->getLA2($id);
@@ -643,7 +658,7 @@ class LehrauftraegeGenehmigungController
             $changes_de = [];
             $fields_updated = [];
             $fields_updated_de = [];
-            $fields_to_compare = [// post -> db
+            $fields_to_compare = [ // post -> db
                 'application_round' => 'round_id',
                 'module_number' => 'modul_nr',
                 'lv_number' => 'tumonlinelv',
@@ -802,8 +817,6 @@ class LehrauftraegeGenehmigungController
                 ];
                 echo json_encode($result);
             }
-
         }
     }
-
 }

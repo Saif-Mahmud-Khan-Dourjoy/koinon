@@ -20,25 +20,54 @@ use PhpOffice\PhpSpreadsheet\Style\Fill;
 
 class LehrauftraegeExportController
 {
+    /** @var array<int, string> */
     private readonly array $sem_switch;
+    /** @var array<int, string> */
     private readonly array $vl_type;
+    /** @var array<int, string> */
     private readonly array $vl_art;
+    /** @var array<int, string> */
     private readonly array $besoldet;
+    /** @var array<int, string> */
     private readonly array $anrede;
+    /** @var array<int, string> */
     private readonly array $bscmsc;
+    /** @var array<int, string> */
     private readonly array $yesno;
+    /** @var array<int, string> */
     private readonly array $la_types;
+    /** @var array<int|string, string> */
     private array $studiengang;
+    /** @var array<int, string> */
     private readonly array $department;
+    /** @var array<int|string, string> */
     private array $lst;
     private readonly LehrauftraegeRound $LaRoundModel;
     private string $query_renewal;
     private string $query_new;
+    /** @var array<int, string> */
     private array $round;
+    /** @var array<int, string> */
     private array $round_sorted;
     private int $get_round;
 
-    public function __construct(protected LehrauftraegeExportView $view, protected LehrauftraegeModel $model, protected $url_lang, protected $file_url, protected array $request, private readonly array $config)
+
+   
+    public function __construct(
+        protected LehrauftraegeExportView $view,
+        protected LehrauftraegeModel $model,
+        protected string $url_lang,
+        protected string $file_url,
+        /** @var array{
+         *   get?: array<string, mixed>,
+         *   post?: array<string, mixed>,
+         *   db?: array<string, mixed>,
+         *   sess?: array<string, mixed>
+         * } */
+        protected array $request,
+        /** @var array<string, string> */
+        private readonly array $config,
+    )
     {
         //vars
         $this->vl_type = LaVlTypes::options();//[0 => vars('all_course_types'), 1 => vars('lecture'), 2 => vars('Exercise'), 3 => 'Seminar', 4 => vars('tutorial'), 5 => vars('practical')];
@@ -60,6 +89,11 @@ class LehrauftraegeExportController
     public function handleRequest(): void
     {
         //init
+        /** @var array{
+         *   rounds: array<int, string>,
+         *   rounds_sorted: array<int, string>
+         * } $round_data
+         */
         $round_data = $this->LaRoundModel->getRoundsActive();
         $this->round = $round_data['rounds'];
         // $round for New LA.
@@ -129,6 +163,10 @@ class LehrauftraegeExportController
             }
         }
     }
+
+    /**
+     * @param array<int|string, string> $lst_short
+     */
     private function BuildLaQuery(array $lst_short, string $selected_department): void
     {
         //filter by session
@@ -186,7 +224,10 @@ class LehrauftraegeExportController
     //            default => LaStatus::NA,
     //        };
     //    }
-    public function transform_la_data(object $query_res): array
+    /**
+     * @return array<int|string, array<string, mixed>>
+     */
+    public function transform_la_data(\mysqli_result $query_res): array
     {
         $las = [];
         while ($prop_tmp = $query_res->fetch_assoc()) {
@@ -199,6 +240,11 @@ class LehrauftraegeExportController
         }
         return $las;
     }
+
+    /**
+     * @param array<string, mixed> $prop_tmp
+     * @return array<string, mixed>
+     */
     public function handle_general_data(array $prop_tmp): array
     {
         if (strlen((string) $prop_tmp['official_id']) == 1) {
@@ -219,7 +265,7 @@ class LehrauftraegeExportController
             'genehmigt' => $prop_tmp['genehmigt'],
             'sc_approved' => $prop_tmp['sc_approved'],
             'formal_approved' => $prop_tmp['formal_approved'],
-            'studiengang' => $this->studiengang[$prop_tmp['studiengang_id']] ?? '' .' ' . $this->bscmsc[$prop_tmp['bsc_msc']] ?? '',
+            'studiengang' => ($this->studiengang[$prop_tmp['studiengang_id']] ?? '') . ' ' . ($this->bscmsc[$prop_tmp['bsc_msc']] ?? ''),
             'veranstaltung' => $prop_tmp['veranstaltung'],
             'vl_type' => $this->vl_type[$prop_tmp['type']] ?? 'N/A',
             'vl_type_id' => $prop_tmp['type'] ?? '',
@@ -244,6 +290,11 @@ class LehrauftraegeExportController
             'antragsteller' => $prop_tmp['lastname'] . ', ' . $prop_tmp['firstname']
         ];
     }
+
+    /**
+     * @param array<string, mixed> $prop_tmp
+     * @return array<string, mixed>
+     */
     public function transform_renewal_la(array $prop_tmp): array
     {
         $lehrauftrag_renewal = $this->handle_general_data($prop_tmp);
@@ -262,6 +313,11 @@ class LehrauftraegeExportController
         $lehrauftrag_renewal['additional_data']     		= $prop_tmp['file_additionaldata'];
         return $lehrauftrag_renewal;
     }
+
+    /**
+     * @param array<string, mixed> $prop_tmp
+     * @return array<string, mixed>
+     */
     public function transform_new_la(array $prop_tmp): array
     {
         $lehrauftrag_new = $this->handle_general_data($prop_tmp);
@@ -277,8 +333,15 @@ class LehrauftraegeExportController
 
     private function downloadExport(): void
     {
-        $export_fields = explode(',', (string) $this->request['post']['export_fields']);
-        $file_type = $this->request['post']['file_type']; // all, renewal, new
+        $this->request['post'] ??= [];
+        /** @var array<string, mixed> $post */
+        $post = $this->request['post'];
+       
+        /** @var list<string> $export_fields */
+        $export_fields = explode(',', (string) ($post['export_fields'] ?? ''));
+
+        /** @var 'all'|'renewal'|'new' $file_type */
+        $file_type = (string) ($post['file_type'] ?? 'all');
 
         $field_to_column = ['Status' =>  'status', 'Lehrstuhl' => 'lehrstuhl', 'Department' => 'department', 'Anrede' => 'anrede', 'Titel' => 'titel', 'Vorname' => 'vorname', 'Nachname' => 'nachname', 'Email' => 'email', 'Vorlesung' => 'veranstaltung', 'Studiengang' => 'studiengang', 'LV-Art' => 'vl_type', 'LV-Typ' => 'vl_art', 'Dauer' => 'dauer_h', 'Fachsemester' => 'fachsemester', 'Semester' => 'semester', 'Besoldung' => 'besoldet', 'Finanzierung' => 'finanzierung', 'Blockveranstaltung' => 'block', 'Antragsteller' => 'antragsteller', 'Modul Nummer' => 'modul_nr', 'LV Nummer' => 'tumonlinelv', 'Antragsteller Mail' =>  'contact_mail', 'Round' => 'round_name', 'TUM Lehrerfahrung' => 'tum_lehrerfahrung'];
         if ($file_type == 'renewal' || $file_type == 'all') {
@@ -292,22 +355,30 @@ class LehrauftraegeExportController
         } else {
             $excel_data_obj = $this->model->getRenewalLa($this->query_renewal, true);
         }
+
+        // Guard: ensure we really have a mysqli_result to work with
+        if (!($excel_data_obj instanceof \mysqli_result)) {
+            // Nothing to export / unexpected type — exit gracefully.
+            return;
+        }
+        /** @var \mysqli_result $excel_data_obj */
+
         if ($excel_data_obj->num_rows >= 1000) {
             $columns = ['Official id' => 'official_id', 'ID' => 'id'] + (array_intersect_key($field_to_column, array_flip($export_fields)));
+
             export_csv(
-                filename: 'lehrauftraege_'.$file_type.'_'.$this->round_sorted[$this->get_round],
+                filename: 'lehrauftraege_' . $file_type . '_' . $this->round_sorted[$this->get_round],
                 columns: array_flip($columns),
                 data: $excel_data_obj,
-                mapper: function ($data) use ($file_type) {
-                    if (isset($la['dozent_id'])) {
-                        $la = $this->transform_renewal_la($data);
-                    } else {
-                        $la = $this->transform_new_la($data);
+                /** @param array<string,mixed> $data */
+                mapper: function (array $data): array {
+                    if (isset($data['dozent_id'])) {
+                        return $this->transform_renewal_la($data);
                     }
-                    //                    $la['status'] = vars($this->determineStatus($la, $file_type)->value);
-                    return $la;
+                    return $this->transform_new_la($data);
                 }
             );
+            // if export_csv() streams output and exits, you might `return;` here.
         }
         $spreadsheet = new Spreadsheet();
         $sheet = $spreadsheet->getActiveSheet();

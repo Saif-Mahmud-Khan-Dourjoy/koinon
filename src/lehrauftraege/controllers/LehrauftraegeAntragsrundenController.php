@@ -23,10 +23,10 @@ class LehrauftraegeAntragsrundenController
      * } $request
      * @param string $url_lang
      * @param string $file_url
-     * @param array $userdata
-     * @param int $user_type
+     * @param array<string,mixed> $userdata
+     * @param int|float $user_type
      */
-    public function __construct(protected LehrauftraegeAntragsrundenView $view, protected LehrauftraegeModel $model, protected array $request, protected string $url_lang, protected string $file_url, public array $userdata, public int $user_type)
+    public function __construct(protected LehrauftraegeAntragsrundenView $view, protected LehrauftraegeModel $model, protected array $request, protected string $url_lang, protected string $file_url, public array $userdata, public int|float $user_type)
     {
         $sem_data = $this->model->getActiveSemesters();
         $this->semesters = $sem_data['semesters'];
@@ -36,9 +36,9 @@ class LehrauftraegeAntragsrundenController
 
     /**
      * @param array{
-          *     get?: array<string, mixed>,
-          *     db?: array<string, mixed>
-          * } $request
+     *     get?: array<string, mixed>,
+     *     db?: array<string, mixed>
+     * } $request
      */
     public function index(array $request): void
     {
@@ -56,13 +56,16 @@ class LehrauftraegeAntragsrundenController
 
     /**
      * @param array{
-          *     get?: array<string, mixed>,
-          *     db?: array<string, mixed>
-          * } $request
+     *     get?: array<string, mixed>,
+     *     db?: array<string, mixed>
+     * } $request
      */
 
     public function add(array $request): void
     {
+
+        $request['get'] ??= [];
+        $request['db']  ??= [];
         if (empty($_SESSION['view_school']) || $_SESSION['view_school'] == 0 || !array_key_exists($_SESSION['view_school'], $this->schools)) {
             $_SESSION['error'] = vars('select_school_before_adding');
             redirect($this->url_lang . $this->file_url);
@@ -107,19 +110,22 @@ class LehrauftraegeAntragsrundenController
             }
 
             $this->model->addPropRound($data);
-            $_SESSION['success']	= vars('prop_round_added');
-            redirect($this->url_lang.$this->file_url);
+            $_SESSION['success']    = vars('prop_round_added');
+            redirect($this->url_lang . $this->file_url);
         }
     } //done
 
     /**
      * @param array{
-          *     get?: array<string, mixed>,
-          *     db?: array<string, mixed>
-          * } $request
+     *     get?: array<string, mixed>,
+     *     db?: array<string, mixed>
+     * } $request
      */
     public function edit(array $request): void
     {
+
+        $request['get'] ??= [];
+        $request['db']  ??= [];
         $prop_round = $this->model->getPropRound($request['get']['edit']);
 
         $current_school_id = $_SESSION['view_school'] ?? 0;
@@ -163,9 +169,8 @@ class LehrauftraegeAntragsrundenController
 
                 $this->model->updatePropRound($prop_round['id'], $data);
                 $_SESSION['success'] = vars('prop_round_edited');
-                redirect($this->url_lang.$this->file_url);
+                redirect($this->url_lang . $this->file_url);
             }
-
         } else {
             unset($this->request['get']['edit']);
             $_SESSION['error'] = vars('lehrdeputat_object_not_found');
@@ -174,12 +179,15 @@ class LehrauftraegeAntragsrundenController
 
     /**
      * @param array{
-          *     get?: array<string, mixed>,
-          *     db?: array<string, mixed>
-          * } $request
+     *     get?: array<string, mixed>,
+     *     db?: array<string, mixed>
+     * } $request
      */
     public function delete(array $request): void
     {
+
+        $request['get'] ??= [];
+        $request['db']  ??= [];
         $del_id = $request['get']['del'] ?? $request['db']['del'] ?? null;
         if (!$del_id) {
             $_SESSION['error'] = vars('not_found');
@@ -203,26 +211,29 @@ class LehrauftraegeAntragsrundenController
             $_SESSION['error'] = vars('round_has_la');
             redirect($this->url_lang . $this->file_url);
         }
-        $form = $this->view->delete($request, $prop_round);
+        $form = $this->view->delete(['get' => $request['get']], $prop_round);
 
         if ($form->isFilled()) {
-            $this->model->deletePropRound($this->request['get']['del']);
+            $this->model->deletePropRound($del_id);
             $_SESSION['success'] = vars('prop_round_deleted');
-            redirect($this->url_lang.$this->file_url);
+            redirect($this->url_lang . $this->file_url);
         }
     } //done
 
     /**
      * @param array{
-          *     get?: array<string, mixed>,
-          *     db?: array<string, mixed>
-          * } $request
+     *     get?: array<string, mixed>,
+     *     db?: array<string, mixed>
+     * } $request
      */
     public function main(array $request): void
     {
+
+        $request['get'] ??= [];
+        $request['db']  ??= [];
         if (!isset($request['get']['add']) && !isset($request['get']['edit']) && !isset($request['get']['del'])) {
 
-            if ($this->user_type == 4.5 || $this->user_type == 5 || $this->user_type == 6) {
+            if (in_array($this->user_type, [4.5, 5, 6], true)) {
                 $this->model->initiateFilterVariable($this->schools);
                 $selectedRound = $_SESSION['view_school'] ?? array_key_first($this->schools);
 
@@ -246,43 +257,50 @@ class LehrauftraegeAntragsrundenController
             $show_filter = count($this->schools) > 1;
             $this->view->main($prop_rounds, $count, $this->schools, $this->user_type, $this->schools[$school_id], $show_filter);
         }
-
     } //done
 
+    /**
+     * @return array<int|string, string>
+     */
     private function fetchSchools(): array
     {
         $schools = [];
 
-        // for admin type 5 and 4.5 fetching all allowed schools.
-        if ($this->user_type == 5 || $this->user_type == 4.5) {
+        $addRow = static function (array $row) use (&$schools): void {
+            if (!isset($row['id']) || !isset($row['name'])) {
+                return;
+            }
+            $key = is_numeric($row['id']) ? (int) $row['id'] : (string) $row['id']; // int|string
+            $name = (string) $row['name']; // force string
+            $schools[$key] = $name;
+        };
+
+        if (in_array($this->user_type, [5, 4.5], true)) {
             $result = $this->model->getSchoolHasRight($this->userdata['id']);
-            if ($result) {
+            if ($result instanceof \mysqli_result) {
                 while ($row = $result->fetch_assoc()) {
-                    $schools[$row['id']] = $row['name'];
+                    $addRow($row);
                 }
             }
             return $schools;
         }
 
-        // for koinon admin all schools
-        if ($this->user_type == 6) {
+        if ($this->user_type === 6) {
             $result = $this->model->getAllSchools();
-            if ($result) {
+            if ($result instanceof \mysqli_result) {
                 while ($row = $result->fetch_assoc()) {
-                    $schools[$row['id']] = $row['name'];
+                    $addRow($row);
                 }
             }
             return $schools;
         }
 
-        // non-admin gets exactly one own school
         $result = $this->model->getSchoolHasRight($this->userdata['id']);
-        if ($result) {
+        if ($result instanceof \mysqli_result) {
             if ($row = $result->fetch_assoc()) {
-                $schools[$row['id']] = $row['name'];
+                $addRow($row);
             }
         }
         return $schools;
     }
-
 }

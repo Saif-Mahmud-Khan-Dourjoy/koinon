@@ -40,5 +40,10 @@
     "lint:fix": "composer run-script php-cs-fixer-fix && composer run-script rector-fix",
     "docker:lint": "composer run-script docker-phpstan-analyse && composer run-script docker-php-cs-fixer-check",
     "docker:lint:fix": "composer run-script docker-php-cs-fixer-fix"
+  },
+  "autoload": {
+    "psr-4": {
+      "koinon\\": "src/"
+    }
   }
 }
