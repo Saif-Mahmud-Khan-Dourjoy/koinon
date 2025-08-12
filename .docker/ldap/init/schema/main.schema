@@ -1,0 +1,75 @@
+attributeType ( 1.3.6.1.4.1.7165.1.1.2.1  NAME 'imEmailAdressen'
+  DESC 'E-Mail-Adressen'
+  SUBSTR caseExactIA5SubstringsMatch
+  EQUALITY caseExactIA5Match
+  SYNTAX 1.3.6.1.4.1.1466.115.121.1.26
+  )
+
+attributeType ( 1.3.6.1.4.1.7165.1.1.2.2  NAME 'imOrgZug'
+  DESC 'Im-Org-Zug'
+  SUBSTR caseExactIA5SubstringsMatch
+  EQUALITY caseExactIA5Match
+  SYNTAX 1.3.6.1.4.1.1466.115.121.1.26 SINGLE-VALUE
+  )
+
+attributeType ( 1.3.6.1.4.1.7165.1.1.2.3  NAME 'imaffiliation'
+  DESC 'Im-Affiliation'
+  SUBSTR caseExactIA5SubstringsMatch
+  EQUALITY caseExactIA5Match
+  SYNTAX 1.3.6.1.4.1.1466.115.121.1.26
+  )
+
+attributeType ( 1.3.6.1.4.1.7165.1.1.2.4  NAME 'imaffiliationPrim'
+  DESC 'Im-Primary Affiliation'
+  SUBSTR caseExactIA5SubstringsMatch
+  EQUALITY caseExactIA5Match
+  SYNTAX 1.3.6.1.4.1.1466.115.121.1.26 SINGLE-VALUE
+  )
+
+attributeType ( 1.3.6.1.4.1.7165.1.1.2.5  NAME 'imHauptEmail'
+  DESC 'Im-Haupt-Email'
+  SUBSTR caseExactIA5SubstringsMatch
+  EQUALITY caseExactIA5Match
+  SYNTAX 1.3.6.1.4.1.1466.115.121.1.26 SINGLE-VALUE
+  )
+
+attributeType ( 1.3.6.1.4.1.7165.1.1.2.6 NAME 'imedupersonfeaturesofstudy'
+  DESC 'Im-EduPerson: Features of Study'
+  SUBSTR caseExactIA5SubstringsMatch
+  EQUALITY caseExactIA5Match
+  SYNTAX 1.3.6.1.4.1.1466.115.121.1.26
+  )
+
+attributeType ( 1.3.6.1.4.1.7165.1.1.2.7 NAME 'imvorname'
+  DESC 'Vorname'
+  SUBSTR caseExactIA5SubstringsMatch
+  EQUALITY caseExactIA5Match
+  SYNTAX 1.3.6.1.4.1.1466.115.121.1.26 SINGLE-VALUE
+  )
+
+attributeType ( 1.3.6.1.4.1.7165.1.1.2.10 NAME 'imanzeigename'
+  DESC 'Anzeigename'
+  SUBSTR caseExactIA5SubstringsMatch
+  EQUALITY caseExactIA5Match
+  SYNTAX 1.3.6.1.4.1.1466.115.121.1.26 SINGLE-VALUE
+  )
+
+attributeType ( 1.3.6.1.4.1.7165.1.1.2.8 NAME 'immatrikelnr'
+  DESC 'Im-Matrikelnummer'
+  SUBSTR caseExactIA5SubstringsMatch
+  EQUALITY caseExactIA5Match
+  SYNTAX 1.3.6.1.4.1.1466.115.121.1.26 SINGLE-VALUE
+  )
+
+attributeType ( 1.3.6.1.4.1.7165.1.1.2.9 NAME 'imtitelanrede'
+  DESC 'Titel'
+  SUBSTR caseExactIA5SubstringsMatch
+  EQUALITY caseExactIA5Match
+  SYNTAX 1.3.6.1.4.1.1466.115.121.1.26 SINGLE-VALUE
+  )
+
+objectClass ( 1.2.3.4.56789.1.0.201 NAME 'imdPerson'
+  SUP ( inetOrgPerson ) STRUCTURAL
+  MUST ( imEmailAdressen $ imorgzug )
+  MAY ( imaffiliationprim $ imaffiliation $ imhauptemail $ imedupersonfeaturesofstudy $ imvorname $ imanzeigename $ immatrikelnr $ imtitelanrede )
+  )

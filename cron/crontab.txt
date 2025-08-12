@@ -1,0 +1,2 @@
+10 05 * * * /nfs/web_tum/www/n/di67pun/webserver/htdocs/cron/cron.sh >> /nfs/web_tum/www/n/di67pun/webserver/cronjobs/crons.log 2>&1
+30 05 * * * /nfs/web_tum/www/n/di67pun/webserver/cronjobs/sap_combiner.sh >> /nfs/web_tum/www/n/di67pun/webserver/cronjobs/sap_parser.log 2>&1

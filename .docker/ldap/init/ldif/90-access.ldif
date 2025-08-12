@@ -1,0 +1,14 @@
+# cf. https://openldap.org/doc/admin24/access-control.html
+dn: olcDatabase={1}{{ LDAP_BACKEND }},cn=config
+changetype: modify
+delete: olcAccess
+-
+add: olcAccess
+olcAccess: to attrs=userPassword,shadowLastChange
+            by self write
+            by anonymous auth
+            by * none
+olcAccess: to *
+            by self write
+            by users read
+            by * none

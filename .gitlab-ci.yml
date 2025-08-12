@@ -1,0 +1,179 @@
+stages:
+  - test
+  - build
+  - trigger_webhooks
+
+variables:
+  PHP_VERSION: "83"
+  PHP_STAN_LEVEL: 0
+
+lint:
+  stage: test
+  image: alpine:latest
+  before_script:
+    - apk update
+    - apk add curl
+    - apk add php${PHP_VERSION} php${PHP_VERSION}-gd php${PHP_VERSION}-mysqli php${PHP_VERSION}-ldap php${PHP_VERSION}-phar php${PHP_VERSION}-mbstring php${PHP_VERSION}-iconv php${PHP_VERSION}-curl php${PHP_VERSION}-zip php${PHP_VERSION}-dom php${PHP_VERSION}-fileinfo php${PHP_VERSION}-simplexml php${PHP_VERSION}-xml php${PHP_VERSION}-xmlreader php${PHP_VERSION}-xmlwriter php${PHP_VERSION}-tokenizer
+    - curl -sS https://getcomposer.org/installer -o composer-setup.php
+    - php composer-setup.php --install-dir=/usr/local/bin --filename=composer
+    - composer install --prefer-dist --no-progress
+  script:
+    - vendor/bin/php-cs-fixer check src
+    - vendor/bin/rector --dry-run
+    - composer audit
+
+sast:
+  stage: test
+
+include:
+  - template: Security/SAST.gitlab-ci.yml
+  - template: Security/Dependency-Scanning.gitlab-ci.yml
+
+check_init_sql:
+  stage: test
+  image: alpine:latest
+  variables:
+    GIT_STRATEGY: fetch
+  script:
+    - apk add --no-cache git
+    - |
+      if [ -z "$EXPECTED_INIT_SQL_HASH" ]; then
+        echo "Error: EXPECTED_INIT_SQL_HASH environment variable is not set."
+        exit 1
+      fi
+      CURRENT_HASH="$(git hash-object db/migrations/init/01-initdb.sql)"
+      if [ "$EXPECTED_INIT_SQL_HASH" != "$CURRENT_HASH" ]; then
+        echo "Error: db/migrations/init/01-initdb.sql has been modified. Please use a database migration instead: https://book.cakephp.org/phinx/0/en/index.html"
+        exit 1
+      else
+        echo "db/migrations/init/01-initdb.sql has not been modified."
+      fi
+  rules:
+    - changes:
+        - db/migrations/init/01-initdb.sql
+
+test:
+  stage: test
+  image: php:8.3-cli
+  services:
+    - name: mysql:9
+      alias: db
+  variables:
+    MYSQL_ROOT_PASSWORD: password
+    SQL_PWD: password
+  before_script:
+    - apt-get update && apt-get install -y git zip unzip curl pkg-config zlib1g-dev libpng-dev libzip-dev libldap2-dev default-mysql-client
+    - docker-php-ext-install pdo pdo_mysql mysqli gd zip ldap
+    - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+    - composer install --no-progress --no-interaction
+    - mysql -h db -u root -ppassword -e "CREATE DATABASE IF NOT EXISTS di75zitdb1;"
+  script:
+    - echo "SQL_HOST=db" >> .env
+    - echo "SQL_DB=di75zitdb1" >> .env
+    - echo "SQL_USER=root" >> .env
+    - echo "SQL_PWD=password" >> .env
+    - vendor/bin/phinx migrate -e local
+    - vendor/bin/phinx seed:run -e local
+    - vendor/bin/phinx status -e local
+    - vendor/bin/phpunit tests
+
+.build_docker_template: &build_docker_template
+  stage: build
+  image: docker:latest
+  services:
+    - name: docker:dind
+      command: ["--tls=false"]
+
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+  before_script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin $CI_REGISTRY
+  script:
+    - docker build -t $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA -t $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_NAME-$CI_COMMIT_SHORT_SHA -f .docker/Dockerfile .
+    - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA
+    - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_NAME-$CI_COMMIT_SHORT_SHA
+  after_script:
+    - docker logout $CI_REGISTRY
+
+build_docker_main:
+  <<: *build_docker_template
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  after_script:
+    - docker tag $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_NAME-$CI_COMMIT_SHORT_SHA $CI_REGISTRY_IMAGE:main-latest
+    - docker push $CI_REGISTRY_IMAGE:main-latest
+
+build_docker_alpha:
+  <<: *build_docker_template
+  rules:
+    - if: $CI_COMMIT_BRANCH == "alpha"
+  after_script:
+    - docker tag $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_NAME-$CI_COMMIT_SHORT_SHA $CI_REGISTRY_IMAGE:alpha-latest
+    - docker push $CI_REGISTRY_IMAGE:alpha-latest
+
+build_docker_beta:
+  <<: *build_docker_template
+  rules:
+    - if: $CI_COMMIT_BRANCH == "beta"
+  after_script:
+    - docker tag $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_NAME-$CI_COMMIT_SHORT_SHA $CI_REGISTRY_IMAGE:beta-latest
+    - docker push $CI_REGISTRY_IMAGE:beta-latest
+
+build_docker_koinon:
+  <<: *build_docker_template
+  rules:
+    - if: $CI_COMMIT_BRANCH == "koinon"
+  after_script:
+    - docker tag $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_NAME-$CI_COMMIT_SHORT_SHA $CI_REGISTRY_IMAGE:koinon-latest
+    - docker push $CI_REGISTRY_IMAGE:koinon-latest
+
+.webhook_template: &webhook_template
+  stage: trigger_webhooks
+  image: alpine:latest
+  variables:
+    WEBHOOK_SECRET_TOKEN: ${WEBHOOK_SECRET_TOKEN}
+  script:
+    - apk update
+    - apk add bash jq curl
+    - chmod +x scripts/trigger_webhook.sh
+    - bash ./scripts/trigger_webhook.sh
+
+trigger_main_webhooks:
+  <<: *webhook_template
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"
+  parallel:
+    matrix:
+      - DOMAIN:
+          - portal.mgt.tum.de
+          - koinon.ls.tum.de
+          - portal.cs.tum.de
+          - portal.cit.tum.de
+          - portal.lll.tum.de
+          - portal.sot.tum.de
+          - portal.mh.tum.de
+          - portal.ed.tum.de
+  variables:
+    DOMAINS: $DOMAIN
+
+trigger_alpha_webhook:
+  <<: *webhook_template
+  rules:
+    - if: $CI_COMMIT_BRANCH == "alpha" && $CI_PIPELINE_SOURCE == "push"
+  variables:
+    DOMAINS: "koinon-alpha.it.tum.de"
+
+trigger_beta_webhook:
+  <<: *webhook_template
+  rules:
+    - if: $CI_COMMIT_BRANCH == "beta" && $CI_PIPELINE_SOURCE == "push"
+  variables:
+    DOMAINS: "koinon-beta.it.tum.de"
+
+trigger_koinon_webhook:
+  <<: *webhook_template
+  rules:
+    - if: $CI_COMMIT_BRANCH == "koinon" && $CI_PIPELINE_SOURCE == "push"
+  variables:
+    DOMAINS: "koinon.tum.de"

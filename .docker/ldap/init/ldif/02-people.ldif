@@ -1,0 +1,161 @@
+dn: cn=go46tum,ou=users,ou=data,ou=prod,ou=iauth,dc=tum,dc=de
+cn: go46tum
+objectClass: imdPerson
+objectClass: shadowAccount
+userPassword: 123
+imOrgZug: TUABC12
+imAffiliationPrim: employee
+imAffiliation: member
+imAffiliation: employee
+imHauptEmail: example.superadmin@tum.de
+imEmailAdressen: go46tum@mytum.de
+imEmailAdressen: example.superadmin@tum.de
+imEmailAdressen: exampleverwalter@mytum.de
+imEmailAdressen: examplesuperadmin@mytum.de
+imtitelanrede: Prof
+imVorname: Example
+imanzeigename: Example Superadmin
+imMatrikelnr: 04200006
+uid: go46tum
+sn: Superadmin
+
+dn: cn=go45tum,ou=users,ou=data,ou=prod,ou=iauth,dc=tum,dc=de
+cn: go45tum
+objectClass: imdPerson
+objectClass: shadowAccount
+userPassword: 123
+imOrgZug: TUABC12
+imAffiliationPrim: employee
+imAffiliation: member
+imAffiliation: employee
+imHauptEmail: example.admin@tum.de
+imEmailAdressen: go45tum@mytum.de
+imEmailAdressen: example.admin@tum.de
+imEmailAdressen: exampleadmin@mytum.de
+imtitelanrede: Dr.
+imVorname: Example
+imanzeigename: Example Admin
+imMatrikelnr: 04200005
+uid: go45tum
+sn: Admin
+
+dn: cn=go44tum,ou=users,ou=data,ou=prod,ou=iauth,dc=tum,dc=de
+cn: go44tum
+objectClass: imdPerson
+objectClass: shadowAccount
+userPassword: 123
+imOrgZug: TUABC12
+imAffiliationPrim: employee
+imAffiliation: member
+imAffiliation: employee
+imHauptEmail: example.verwalter@tum.de
+imEmailAdressen: go44tum@mytum.de
+imEmailAdressen: example.verwalter@tum.de
+imEmailAdressen: exampleverwalter@mytum.de
+imtitelanrede: Prof
+imVorname: Example
+imanzeigename: Example Verwalter
+imMatrikelnr: 04200004
+uid: go44tum
+sn: Verwalter
+
+dn: cn=go43tum,ou=users,ou=data,ou=prod,ou=iauth,dc=tum,dc=de
+cn: go43tum
+objectClass: imdPerson
+objectClass: shadowAccount
+userPassword: 123
+imOrgZug: TUABC12
+imAffiliationPrim: employee
+imAffiliation: member
+imAffiliation: employee
+imHauptEmail: example.sqk@tum.de
+imEmailAdressen: go43tum@mytum.de
+imEmailAdressen: example.sqk@tum.de
+imEmailAdressen: examplesqk@mytum.de
+imtitelanrede:
+imVorname: Example
+imanzeigename: Example SQK
+imMatrikelnr: 04200003
+uid: go43tum
+sn: SQK
+
+dn: cn=go42tum,ou=users,ou=data,ou=prod,ou=iauth,dc=tum,dc=de
+cn: go42tum
+objectClass: imdPerson
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+objectClass: top
+# Auxiliaries
+objectClass: shadowAccount
+userPassword: 123
+imOrgZug: TUABC12
+imAffiliationPrim: employee
+imAffiliation: alum
+imAffiliation: member
+imAffiliation: employee
+imAffiliation: staff
+imHauptEmail: example.employee@tum.de
+imEmailAdressen: go42tum@mytum.de
+imEmailAdressen: example.employee@tum.de
+imEmailAdressen: exampleemployee@mytum.de
+# Format [ abschlussid ] $ [ ? ] $ [ ! ! kennzahl ! ?? ! ? ] $ [ ? ] $ [ end date (0000-00-00 if not ended yet) ]
+imEduPersonFeaturesOfStudy: 16$7$!!310!HF!4$Bauingenieurwesen$2013-06-25
+imEduPersonFeaturesOfStudy: 17$1$!!310!HF!8$Bauingenieurwesen$2011-09-16
+imEduPersonFeaturesOfStudy: 06$5$!!310!HF!6$Bauingenieurwesen$2020-11-09
+imtitelanrede: test
+imVorname: Example
+imanzeigename: Example Employee
+imMatrikelnr: 01234567
+uid: go42tum
+sn: Employee
+
+dn: cn=ga11bab,ou=users,ou=data,ou=prod,ou=iauth,dc=tum,dc=de
+cn: ga11bab
+objectClass: imdPerson
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+objectClass: top
+# Auxiliaries
+objectClass: shadowAccount
+userPassword: 123
+imOrgZug: TUABC12
+imAffiliationPrim: student
+imAffiliation: student
+imHauptEmail: example.student@tum.de
+imEmailAdressen: ga11bab@mytum.de
+imEmailAdressen: example.student@tum.de
+imEmailAdressen: examplestudent@mytum.de
+imtitelanrede: test
+imEduPersonFeaturesOfStudy: 17$7$!!310!HF!9$Example Science$0000-00-00
+imVorname: Example
+imanzeigename: Example Student
+imMatrikelnr: 01111111
+uid: ga11bab
+sn: Student
+
+dn: cn=ga12bab,ou=users,ou=data,ou=prod,ou=iauth,dc=tum,dc=de
+cn: ga12bab
+objectClass: imdPerson
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+objectClass: top
+# Auxiliaries
+objectClass: shadowAccount
+userPassword: 123
+imOrgZug: TUABC12
+imAffiliationPrim: student
+imAffiliation: student
+imHauptEmail: example.student@tum.de
+imEmailAdressen: ga12bab@mytum.de
+imEmailAdressen: example.student@tum.de
+imEmailAdressen: examplestudent@mytum.de
+imtitelanrede: test
+imEduPersonFeaturesOfStudy: 17$7$!!310!HF!9$Example Science$0000-00-00
+imVorname: Example2
+imanzeigename: Example Student 2
+imMatrikelnr: 01111112
+uid: ga12bab
+sn: Student
